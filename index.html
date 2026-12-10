@@ -52,7 +52,12 @@
   </script>
 
   <style>
-    /* Global Typography: Space Grotesk untuk Title, Be Vietnam Pro untuk Teks */
+    /* Global Smoothness & Typography */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
     }
@@ -62,13 +67,13 @@
     }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(1deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -8px, 0) rotate(0.8deg); }
     }
 
     @keyframes diamondDrift {
-      0%, 100% { transform: rotate(45deg) translate(0px, 0px); }
-      50% { transform: rotate(45deg) translate(10px, -10px); }
+      0%, 100% { transform: rotate(45deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(45deg) translate3d(8px, -8px, 0); }
     }
 
     @keyframes spinSlow {
@@ -78,23 +83,36 @@
 
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.72; transform: scale(1); }
-      50% { opacity: 0.96; transform: scale(1.06); }
+      50% { opacity: 0.94; transform: scale(1.05); }
     }
 
     .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
+      animation: floatSlow 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
     }
 
     .animate-diamond-slow {
-      animation: diamondDrift 14s ease-in-out infinite;
+      animation: diamondDrift 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
     }
 
     .animate-spin-slow {
-      animation: spinSlow 24s linear infinite;
+      animation: spinSlow 28s linear infinite;
+      will-change: transform;
     }
 
     .animate-pulse-glow {
-      animation: pulseGlow 6s ease-in-out infinite;
+      animation: pulseGlow 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    /* Smooth View Page Switch Transition */
+    .page-view-transition {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view-hidden {
+      opacity: 0;
+      transform: translateY(14px);
     }
 
     /* Signature TalentDNA Flyer Gradient */
@@ -110,10 +128,12 @@
     /* Brand Gradient Button */
     .flyer-cta-gradient {
       background: linear-gradient(95deg, #8E24AA 0%, #4F46E5 48%, #0D47FF 100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
     .flyer-cta-gradient:hover {
-      background: linear-gradient(95deg, #9C27B0 0%, #5B52F0 48%, #1E56FF 100%);
+      filter: brightness(1.08);
+      box-shadow: 0 18px 42px -8px rgba(13, 71, 255, 0.52);
     }
 
     /* Header Sticky Transition & Language Switcher */
@@ -122,18 +142,21 @@
       background: rgba(6, 9, 26, 0.55);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .site-header.is-stuck .site-header-pill {
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       border-color: rgba(15, 23, 42, 0.08);
-      box-shadow: 0px 31px 53px 0px rgba(0, 0, 0, 0.07);
+      box-shadow: 0px 24px 48px -12px rgba(6, 9, 26, 0.08);
     }
 
     .site-header .nav-link-item {
       color: #FFFFFF;
-      transition: color 0.25s ease, opacity 0.25s ease;
+      transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
     .site-header.is-stuck .nav-link-item {
@@ -143,7 +166,7 @@
     .site-header .demo-btn {
       background-color: rgba(233, 57, 255, 0.42);
       color: #EC53FF;
-      transition: all 0.25s ease;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .site-header .demo-btn:hover {
@@ -159,7 +182,7 @@
     .site-header .org-btn {
       background-image: linear-gradient(90deg, #C44AFD 0%, #641F96 100%);
       color: #FFFFFF;
-      transition: all 0.25s ease;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .site-header.is-stuck .org-btn {
@@ -169,7 +192,7 @@
 
     .site-header .lang-switcher-pill {
       color: #FFFFFF;
-      transition: color 0.25s ease, opacity 0.25s ease;
+      transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
     .site-header.is-stuck .lang-switcher-pill {
@@ -178,7 +201,7 @@
 
     .site-header .hamburger-bar {
       background-color: #FFFFFF;
-      transition: background-color 0.25s ease;
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .site-header.is-stuck .hamburger-bar {
@@ -197,7 +220,7 @@
     .tdna-lang-current,
     .tdna-lang-target {
       display: block;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
     .tdna-lang-current {
@@ -228,31 +251,36 @@
       background-image: linear-gradient(170deg, #2D3140 0%, #19272C 100%);
     }
 
-    /* Scroll Reveal Classes */
+    /* Smoother Scroll Reveal Classes */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     .reveal.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
 
     /* Interactive Light-Mode Benefit Row */
     .benefit-row {
       background-color: #FFFFFF;
       border-color: #E2E8F0;
-      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.4s ease,
+                  border-color 0.4s ease,
+                  box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .benefit-row:hover {
-      transform: translateX(6px);
+      transform: translate3d(6px, 0, 0);
       background: linear-gradient(110deg, #F4F7FF 0%, #F9F5FF 100%);
       border-color: rgba(13, 71, 255, 0.45);
       box-shadow: 0 16px 36px -12px rgba(13, 71, 255, 0.14);
@@ -301,14 +329,14 @@
               id="header-logo-default"
               src="https://talentdna.me/wp-content/uploads/2022/07/logo.png" 
               alt="TalentDNA" 
-              class="h-8 sm:h-9 w-auto object-contain"
+              class="h-8 sm:h-9 w-auto object-contain transition-opacity duration-300"
             />
             <img 
               id="header-logo-sticky"
               src="https://talentdna.me/wp-content/uploads/2022/07/tdna_black.png" 
               onerror="this.src='https://talentdna.me/wp-content/uploads/2022/07/logo.png'"
               alt="TalentDNA" 
-              class="hidden h-8 sm:h-9 w-auto object-contain"
+              class="hidden h-8 sm:h-9 w-auto object-contain transition-opacity duration-300"
             />
           </a>
         </div>
@@ -327,17 +355,17 @@
             <li class="relative group">
               <a href="#" class="nav-link-item hover:opacity-75 py-1.5 inline-flex items-center gap-1.5">
                 <span>Features</span>
-                <svg class="w-3 h-3 opacity-80 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 21 32" fill="currentColor">
+                <svg class="w-3 h-3 opacity-80 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 21 32" fill="currentColor">
                   <path d="M10.5 18.375l7.938-7.938c.562-.562 1.562-.562 2.125 0s.562 1.563 0 2.126l-9 9c-.563.562-1.5.625-2.063.062L.437 12.562C.126 12.25 0 11.876 0 11.5s.125-.75.438-1.063c.562-.562 1.562-.562 2.124 0z"></path>
                 </svg>
               </a>
-              <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-3 w-56 z-50">
+              <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out absolute left-0 top-full pt-3 w-56 z-50">
                 <ul class="bg-white rounded-2xl shadow-xl border border-slate-100 py-2.5 px-2 text-sm text-slate-800">
-                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors">Individual</a></li>
-                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors">Keluarga</a></li>
-                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors">Pasangan Harmonis</a></li>
-                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors">Kids</a></li>
-                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors">Jurusan dan Karir</a></li>
+                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors duration-200">Individual</a></li>
+                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors duration-200">Keluarga</a></li>
+                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors duration-200">Pasangan Harmonis</a></li>
+                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors duration-200">Kids</a></li>
+                  <li><a href="#" class="block px-3.5 py-2 rounded-xl hover:bg-indigo-50 hover:text-tdna-royal font-medium transition-colors duration-200">Jurusan dan Karir</a></li>
                 </ul>
               </div>
             </li>
@@ -350,13 +378,13 @@
             <li class="relative group">
               <a href="#" class="nav-link-item hover:opacity-75 py-1.5 inline-flex items-center gap-1.5">
                 <span>Community</span>
-                <svg class="w-3 h-3 opacity-80 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 21 32" fill="currentColor">
+                <svg class="w-3 h-3 opacity-80 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 21 32" fill="currentColor">
                   <path d="M10.5 18.375l7.938-7.938c.562-.562 1.562-.562 2.125 0s.562 1.563 0 2.126l-9 9c-.563.562-1.5.625-2.063.062L.437 12.562C.126 12.25 0 11.876 0 11.5s.125-.75.438-1.063c.562-.562 1.562-.562 2.124 0z"></path>
                 </svg>
               </a>
-              <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-3 w-60 z-50">
+              <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out absolute left-0 top-full pt-3 w-60 z-50">
                 <ul class="bg-white rounded-2xl shadow-xl border border-slate-100 py-2.5 px-2 text-sm text-slate-800">
-                  <li><a href="#" class="block px-3.5 py-2 rounded-xl bg-indigo-50/70 text-tdna-royal font-semibold transition-colors">Be Our Business Partner</a></li>
+                  <li><a href="#" class="block px-3.5 py-2 rounded-xl bg-indigo-50/70 text-tdna-royal font-semibold transition-colors duration-200">Be Our Business Partner</a></li>
                 </ul>
               </div>
             </li>
@@ -407,15 +435,15 @@
   </header>
 
   <!-- Mobile Side Drawer Menu -->
-  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
-  <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[330px] max-w-[86vw] bg-white text-slate-900 z-50 translate-x-full transition-transform duration-300 ease-out shadow-2xl overflow-y-auto flex flex-col justify-between p-6 sm:p-8 font-sans">
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-350 ease-out"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[330px] max-w-[86vw] bg-white text-slate-900 z-50 translate-x-full transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xl overflow-y-auto flex flex-col justify-between p-6 sm:p-8 font-sans">
     <div>
       <!-- Top Bar: Logo & Close -->
       <div class="flex items-center justify-between pb-6">
         <a href="#">
           <img src="https://talentdna.me/wp-content/uploads/2022/07/tdna_black.png" onerror="this.src='https://talentdna.me/wp-content/uploads/2022/07/logo.png'" alt="TalentDNA" class="h-8 w-auto object-contain" />
         </a>
-        <button id="mobile-menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+        <button id="mobile-menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -431,12 +459,12 @@
 
       <!-- Mobile Navigation List -->
       <ul class="space-y-4 text-base font-medium text-slate-900">
-        <li><a href="#" class="block hover:text-slate-500">Home</a></li>
-        <li><a href="#" class="block hover:text-slate-500">About</a></li>
+        <li><a href="#" class="block hover:text-slate-500 transition-colors">Home</a></li>
+        <li><a href="#" class="block hover:text-slate-500 transition-colors">About</a></li>
         <li>
-          <button type="button" class="mobile-submenu-toggle w-full flex items-center justify-between text-left hover:text-slate-500">
+          <button type="button" class="mobile-submenu-toggle w-full flex items-center justify-between text-left hover:text-slate-500 transition-colors">
             <span>Features</span>
-            <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 21 32" fill="currentColor">
+            <svg class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 21 32" fill="currentColor">
               <path d="M10.5 18.375l7.938-7.938c.562-.562 1.562-.562 2.125 0s.562 1.563 0 2.126l-9 9c-.563.562-1.5.625-2.063.062L.437 12.562C.126 12.25 0 11.876 0 11.5s.125-.75.438-1.063c.562-.562 1.562-.562 2.124 0z"></path>
             </svg>
           </button>
@@ -448,11 +476,11 @@
             <li><a href="#" class="block hover:text-tdna-royal">Jurusan dan Karir</a></li>
           </ul>
         </li>
-        <li><a href="#" class="block hover:text-slate-500">Testimonials</a></li>
+        <li><a href="#" class="block hover:text-slate-500 transition-colors">Testimonials</a></li>
         <li>
-          <button type="button" class="mobile-submenu-toggle w-full flex items-center justify-between text-left hover:text-slate-500">
+          <button type="button" class="mobile-submenu-toggle w-full flex items-center justify-between text-left hover:text-slate-500 transition-colors">
             <span>Community</span>
-            <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 21 32" fill="currentColor">
+            <svg class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 21 32" fill="currentColor">
               <path d="M10.5 18.375l7.938-7.938c.562-.562 1.562-.562 2.125 0s.562 1.563 0 2.126l-9 9c-.563.562-1.5.625-2.063.062L.437 12.562C.126 12.25 0 11.876 0 11.5s.125-.75.438-1.063c.562-.562 1.562-.562 2.124 0z"></path>
             </svg>
           </button>
@@ -460,7 +488,7 @@
             <li><a href="#" class="block text-tdna-royal font-semibold">Be Our Business Partner</a></li>
           </ul>
         </li>
-        <li><a href="#" class="block hover:text-slate-500">Sign Up</a></li>
+        <li><a href="#" class="block hover:text-slate-500 transition-colors">Sign Up</a></li>
       </ul>
 
       <!-- Demo Assessment Button -->
@@ -511,7 +539,7 @@
   <!-- =========================================================
        MAIN LANDING PAGE VIEW (HIDDEN AFTER SUBMIT)
   ========================================================= -->
-  <main id="landing-page-view" class="relative z-10 pt-24 sm:pt-28 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 font-sans">
+  <main id="landing-page-view" class="page-view-transition relative z-10 pt-24 sm:pt-28 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 font-sans">
 
     <!-- 1. HERO SECTION -->
     <section class="max-w-7xl mx-auto relative rounded-[2rem] sm:rounded-[2.75rem] flyer-signature-bg text-white overflow-hidden shadow-obsidian-card">
@@ -537,7 +565,7 @@
         <div class="absolute inset-0 bg-gradient-to-r from-[#06091A] via-[#06091A]/75 to-transparent"></div>
       </div>
 
-      <div class="relative z-10 px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+      <div class="relative z-10 px-5 py-11 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           <!-- Left Column: Title Image, Sub-Title, Countdown & Primary CTA -->
@@ -558,34 +586,34 @@
               Siapkan Masa Depan Terbaik Anak dengan Menjadi <span class="text-tdna-skyice">Talentist TalentDNA.</span>
             </p>
 
-            <!-- Live Countdown Timer -->
-            <div class="mb-8">
-              <div id="countdown" class="inline-flex flex-wrap justify-center lg:justify-start items-center gap-2 sm:gap-3 bg-[#06091A]/70 backdrop-blur-md border border-indigo-300/25 rounded-2xl sm:rounded-3xl px-4 sm:px-6 py-3.5 shadow-inner">
-                <div class="text-center min-w-[3.2rem]">
-                  <span id="cd-days" class="font-display block text-2xl sm:text-3xl font-bold tracking-tight text-white">00</span>
-                  <span class="text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Hari</span>
+            <!-- Live Countdown Timer (Optimized Single-Row on Mobile) -->
+            <div class="mb-8 flex justify-center lg:justify-start">
+              <div id="countdown" class="inline-flex flex-nowrap items-center justify-center gap-1.5 min-[380px]:gap-2.5 sm:gap-3 bg-[#06091A]/70 backdrop-blur-md border border-indigo-300/25 rounded-2xl sm:rounded-3xl px-3 min-[380px]:px-4 sm:px-6 py-2.5 sm:py-3.5 shadow-inner max-w-full">
+                <div class="text-center min-w-[2.15rem] min-[380px]:min-w-[2.6rem] sm:min-w-[3.2rem]">
+                  <span id="cd-days" class="font-display tabular-nums block text-lg min-[380px]:text-xl sm:text-3xl font-bold tracking-tight text-white leading-none">00</span>
+                  <span class="block mt-1 text-[9px] min-[380px]:text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Hari</span>
                 </div>
-                <span class="text-xl sm:text-2xl font-bold text-indigo-300/50">:</span>
-                <div class="text-center min-w-[3.2rem]">
-                  <span id="cd-hours" class="font-display block text-2xl sm:text-3xl font-bold tracking-tight text-white">00</span>
-                  <span class="text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Jam</span>
+                <span class="text-sm min-[380px]:text-lg sm:text-2xl font-bold text-indigo-300/50 -mt-3">:</span>
+                <div class="text-center min-w-[2.15rem] min-[380px]:min-w-[2.6rem] sm:min-w-[3.2rem]">
+                  <span id="cd-hours" class="font-display tabular-nums block text-lg min-[380px]:text-xl sm:text-3xl font-bold tracking-tight text-white leading-none">00</span>
+                  <span class="block mt-1 text-[9px] min-[380px]:text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Jam</span>
                 </div>
-                <span class="text-xl sm:text-2xl font-bold text-indigo-300/50">:</span>
-                <div class="text-center min-w-[3.2rem]">
-                  <span id="cd-minutes" class="font-display block text-2xl sm:text-3xl font-bold tracking-tight text-white">00</span>
-                  <span class="text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Menit</span>
+                <span class="text-sm min-[380px]:text-lg sm:text-2xl font-bold text-indigo-300/50 -mt-3">:</span>
+                <div class="text-center min-w-[2.15rem] min-[380px]:min-w-[2.6rem] sm:min-w-[3.2rem]">
+                  <span id="cd-minutes" class="font-display tabular-nums block text-lg min-[380px]:text-xl sm:text-3xl font-bold tracking-tight text-white leading-none">00</span>
+                  <span class="block mt-1 text-[9px] min-[380px]:text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Menit</span>
                 </div>
-                <span class="text-xl sm:text-2xl font-bold text-indigo-300/50">:</span>
-                <div class="text-center min-w-[3.2rem]">
-                  <span id="cd-seconds" class="font-display block text-2xl sm:text-3xl font-bold tracking-tight text-sky-300">00</span>
-                  <span class="text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Detik</span>
+                <span class="text-sm min-[380px]:text-lg sm:text-2xl font-bold text-indigo-300/50 -mt-3">:</span>
+                <div class="text-center min-w-[2.15rem] min-[380px]:min-w-[2.6rem] sm:min-w-[3.2rem]">
+                  <span id="cd-seconds" class="font-display tabular-nums block text-lg min-[380px]:text-xl sm:text-3xl font-bold tracking-tight text-sky-300 leading-none">00</span>
+                  <span class="block mt-1 text-[9px] min-[380px]:text-[10px] sm:text-xs uppercase tracking-wider text-tdna-skyice">Detik</span>
                 </div>
               </div>
             </div>
 
             <!-- Primary CTA Pill Button -->
             <div class="flex justify-center lg:justify-start">
-              <a href="#daftar" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 flyer-cta-gradient text-white font-bold text-sm sm:text-base px-9 py-4 rounded-full shadow-flyer-glow border border-white/25 transition-all duration-300 transform hover:-translate-y-1">
+              <a href="#daftar" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 flyer-cta-gradient text-white font-bold text-sm sm:text-base px-9 py-4 rounded-full shadow-flyer-glow border border-white/25 transform hover:-translate-y-1">
                 <span>DAFTAR SEKARANG</span>
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
@@ -703,7 +731,7 @@
 
       <div class="space-y-4">
         <div class="benefit-row reveal reveal-delay-1 flex items-center gap-4 sm:gap-6 border rounded-3xl p-5 sm:p-6 shadow-sm cursor-default">
-          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-300">
+          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-350">
             ✓
           </div>
           <h3 class="font-display text-base sm:text-lg md:text-xl font-bold text-slate-900">
@@ -712,7 +740,7 @@
         </div>
 
         <div class="benefit-row reveal reveal-delay-2 flex items-center gap-4 sm:gap-6 border rounded-3xl p-5 sm:p-6 shadow-sm cursor-default">
-          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-300">
+          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-350">
             ✓
           </div>
           <h3 class="font-display text-base sm:text-lg md:text-xl font-bold text-slate-900">
@@ -721,7 +749,7 @@
         </div>
 
         <div class="benefit-row reveal reveal-delay-3 flex items-center gap-4 sm:gap-6 border rounded-3xl p-5 sm:p-6 shadow-sm cursor-default">
-          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-300">
+          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-350">
             ✓
           </div>
           <h3 class="font-display text-base sm:text-lg md:text-xl font-bold text-slate-900">
@@ -730,7 +758,7 @@
         </div>
 
         <div class="benefit-row reveal reveal-delay-4 flex items-center gap-4 sm:gap-6 border rounded-3xl p-5 sm:p-6 shadow-sm cursor-default">
-          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-300">
+          <div class="benefit-check flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-tdna-royal font-extrabold text-xl flex items-center justify-center transition-all duration-350">
             ✓
           </div>
           <h3 class="font-display text-base sm:text-lg md:text-xl font-bold text-slate-900">
@@ -760,7 +788,7 @@
 
           <!-- Two Exclusive Bonus Cards -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <div class="bg-white/[0.07] backdrop-blur-md border border-white/15 hover:border-sky-300/50 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 flex items-center gap-4">
+            <div class="bg-white/[0.07] backdrop-blur-md border border-white/15 hover:border-sky-300/50 rounded-3xl p-6 sm:p-8 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 flex items-center gap-4">
               <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0D47FF] to-[#0039CB] text-white font-extrabold flex items-center justify-center flex-shrink-0 shadow-flyer-glow">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -771,7 +799,7 @@
               </h3>
             </div>
 
-            <div class="bg-white/[0.07] backdrop-blur-md border border-white/15 hover:border-purple-300/50 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 flex items-center gap-4">
+            <div class="bg-white/[0.07] backdrop-blur-md border border-white/15 hover:border-purple-300/50 rounded-3xl p-6 sm:p-8 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 flex items-center gap-4">
               <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8E24AA] to-[#6A11CB] text-white font-extrabold flex items-center justify-center flex-shrink-0 shadow-violet-glow">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
@@ -793,7 +821,7 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto">
-                <div class="flex items-center gap-4 bg-tdna-softindigo border border-indigo-200/70 rounded-2xl px-5 py-4">
+                <div class="flex items-center gap-4 bg-tdna-softindigo border border-indigo-200/70 rounded-2xl px-5 py-4 transition-transform duration-300 hover:-translate-y-0.5">
                   <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0D47FF] to-[#0039CB] text-white font-bold flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -806,7 +834,7 @@
                   </div>
                 </div>
 
-                <div class="flex items-center gap-4 bg-purple-50/80 border border-purple-200/70 rounded-2xl px-5 py-4">
+                <div class="flex items-center gap-4 bg-purple-50/80 border border-purple-200/70 rounded-2xl px-5 py-4 transition-transform duration-300 hover:-translate-y-0.5">
                   <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#8E24AA] to-[#6A11CB] text-white font-bold flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -855,7 +883,7 @@
                     name="fullname" 
                     required
                     placeholder="Contoh: Budi Santoso"
-                    class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all"
+                    class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all duration-300"
                   />
                 </div>
 
@@ -867,7 +895,7 @@
                     name="whatsapp" 
                     required
                     placeholder="Contoh: 081234567890"
-                    class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all"
+                    class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all duration-300"
                   />
                 </div>
 
@@ -880,7 +908,7 @@
                       name="city" 
                       required
                       placeholder="Contoh: Jakarta Selatan"
-                      class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all"
+                      class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all duration-300"
                     />
                   </div>
                   <div>
@@ -888,7 +916,7 @@
                     <select 
                       id="role" 
                       name="role"
-                      class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all"
+                      class="w-full px-4 py-3.5 rounded-2xl border border-indigo-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-tdna-royal focus:border-transparent transition-all duration-300"
                     >
                       <option value="Orang Tua">Orang Tua</option>
                       <option value="Profesional / Karyawan">Profesional / Karyawan</option>
@@ -899,13 +927,13 @@
                 </div>
 
                 <!-- Inline Validation Feedback Box -->
-                <div id="form-error" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-700">
+                <div id="form-error" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-700 transition-all duration-300">
                   Mohon lengkapi Nama Lengkap, Nomor WhatsApp, dan Domisili Anda terlebih dahulu.
                 </div>
 
                 <button 
                   type="submit" 
-                  class="w-full flyer-cta-gradient text-white font-bold text-sm sm:text-base py-4 px-6 rounded-full shadow-flyer-glow transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
+                  class="w-full flyer-cta-gradient text-white font-bold text-sm sm:text-base py-4 px-6 rounded-full shadow-flyer-glow transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>DAFTAR SEKARANG</span>
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -925,7 +953,7 @@
   <!-- =========================================================
        THANK YOU PAGE VIEW (SHOWN AFTER FORM SUBMISSION)
   ========================================================= -->
-  <section id="thank-you-page-view" class="hidden relative z-10 pt-28 sm:pt-36 pb-16 sm:pb-24 px-3 sm:px-6 lg:px-8 font-sans">
+  <section id="thank-you-page-view" class="page-view-transition page-view-hidden hidden relative z-10 pt-28 sm:pt-36 pb-16 sm:pb-24 px-3 sm:px-6 lg:px-8 font-sans">
     <div class="max-w-4xl mx-auto">
       
       <!-- Main Thank You Card -->
@@ -980,7 +1008,7 @@
             <a 
               href="#" 
               id="btn-go-assessment"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 flyer-cta-gradient text-white font-bold text-sm sm:text-base px-8 sm:px-10 py-4 rounded-full shadow-flyer-glow border border-white/25 transition-all duration-300 transform hover:-translate-y-1"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 flyer-cta-gradient text-white font-bold text-sm sm:text-base px-8 sm:px-10 py-4 rounded-full shadow-flyer-glow border border-white/25 transform hover:-translate-y-1"
             >
               <span>MULAI ASESMEN TALENTDNA SEKARANG</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -1025,10 +1053,10 @@
             COMPANY
           </h6>
           <ul class="space-y-3 text-[15px]">
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">About Us</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Contact Us</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Testimonials</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">AI Talent Management</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">About Us</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Contact Us</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Testimonials</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">AI Talent Management</a></li>
           </ul>
         </div>
 
@@ -1038,11 +1066,11 @@
             FEATURES
           </h6>
           <ul class="space-y-3 text-[15px]">
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Individual</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Keluarga</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Pasangan Harmonis</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Kids</a></li>
-            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors">Jurusan dan Karir</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Individual</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Keluarga</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Pasangan Harmonis</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Kids</a></li>
+            <li><a href="#" class="text-[#CBCBCB] hover:text-white transition-colors duration-200">Jurusan dan Karir</a></li>
           </ul>
         </div>
 
@@ -1056,7 +1084,7 @@
             CHAT US ON WHATSAPP
           </p>
           <div class="mb-6">
-            <a href="#" class="inline-flex items-center gap-2.5 bg-[#128C7E] hover:bg-[#0f766a] text-white text-sm font-medium px-4 py-2 rounded-full transition-colors">
+            <a href="#" class="inline-flex items-center gap-2.5 bg-[#128C7E] hover:bg-[#0f766a] text-white text-sm font-medium px-4 py-2 rounded-full transition-colors duration-250">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 448 512" aria-hidden="true">
                 <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
               </svg>
@@ -1068,7 +1096,7 @@
             CALL US DIRECTLY
           </p>
           <p class="text-lg font-medium text-white">
-            <a href="#" class="hover:text-[#6AFFC0] transition-colors">contact@talentdna.me</a>
+            <a href="#" class="hover:text-[#6AFFC0] transition-colors duration-200">contact@talentdna.me</a>
           </p>
         </div>
 
@@ -1078,7 +1106,7 @@
             <h4 class="text-lg font-bold text-white font-display mb-7">
               Join the community 🎉
             </h4>
-            <a href="#" class="w-full max-w-xs inline-flex items-center justify-center bg-[#6AFFC0]/25 hover:bg-[#6AFFC0] text-white hover:text-[#1C3329] font-medium text-sm py-3.5 px-6 rounded-full transition-all duration-300">
+            <a href="#" class="w-full max-w-xs inline-flex items-center justify-center bg-[#6AFFC0]/25 hover:bg-[#6AFFC0] text-white hover:text-[#1C3329] font-medium text-sm py-3.5 px-6 rounded-full transition-all duration-350">
               Be Our Business Partner
             </a>
           </div>
@@ -1107,27 +1135,27 @@
         <!-- Social Icons & Privacy Policy -->
         <div class="flex flex-wrap items-center gap-6 sm:gap-8">
           <div class="flex items-center gap-6 text-white/70">
-            <a href="#" aria-label="Instagram" class="hover:text-white transition-colors">
+            <a href="#" aria-label="Instagram" class="hover:text-white transition-colors duration-200">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
             </a>
-            <a href="#" aria-label="Facebook" class="hover:text-white transition-colors">
+            <a href="#" aria-label="Facebook" class="hover:text-white transition-colors duration-200">
               <svg class="w-3.5 h-4 fill-current" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path></svg>
             </a>
-            <a href="#" aria-label="TikTok" class="hover:text-white transition-colors">
+            <a href="#" aria-label="TikTok" class="hover:text-white transition-colors duration-200">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"></path></svg>
             </a>
-            <a href="#" aria-label="LinkedIn" class="hover:text-white transition-colors">
+            <a href="#" aria-label="LinkedIn" class="hover:text-white transition-colors duration-200">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
             </a>
-            <a href="#" aria-label="YouTube" class="hover:text-white transition-colors">
+            <a href="#" aria-label="YouTube" class="hover:text-white transition-colors duration-200">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path></svg>
             </a>
-            <a href="#" aria-label="Spotify" class="hover:text-white transition-colors">
+            <a href="#" aria-label="Spotify" class="hover:text-white transition-colors duration-200">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 496 512"><path d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 26.2 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"></path></svg>
             </a>
           </div>
 
-          <a href="#" class="text-sm text-white/60 hover:text-white transition-colors">
+          <a href="#" class="text-sm text-white/60 hover:text-white transition-colors duration-200">
             Privacy Policy
           </a>
         </div>
@@ -1137,7 +1165,7 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-tdna-obsidian/95 backdrop-blur-xl text-white border border-indigo-400/35 rounded-2xl px-5 py-4 shadow-2xl transition-all duration-300 font-sans">
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden opacity-0 translate-y-2 max-w-sm bg-tdna-obsidian/95 backdrop-blur-xl text-white border border-indigo-400/35 rounded-2xl px-5 py-4 shadow-2xl transition-all duration-350 ease-out font-sans">
     <div class="flex items-start gap-3">
       <span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#8E24AA] to-[#0D47FF] text-white font-extrabold flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
       <div>
@@ -1148,7 +1176,7 @@
   </div>
 
   <!-- =========================================================
-       VANILLA JAVASCRIPT: NAVIGATION, COUNTDOWN, REDIRECT TO THANK YOU VIEW
+       VANILLA JAVASCRIPT: SMOOTH NAVIGATION, COUNTDOWN & VIEW TRANSITION
   ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1197,7 +1225,7 @@
         mobileDrawer.classList.add('translate-x-full');
         setTimeout(() => {
           mobileBackdrop.classList.add('hidden');
-        }, 300);
+        }, 400);
       }
 
       if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', openMobileDrawer);
@@ -1277,8 +1305,8 @@
             }
           });
         }, {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
+          threshold: 0.1,
+          rootMargin: '0px 0px -30px 0px'
         });
 
         revealElements.forEach(el => revealObserver.observe(el));
@@ -1286,7 +1314,7 @@
         revealElements.forEach(el => el.classList.add('is-visible'));
       }
 
-      // 3. Interactive Registration Form -> Redirect to Thank You Page View
+      // 3. Smooth View Switcher (Landing Page <-> Thank You Page)
       const landingView = document.getElementById('landing-page-view');
       const thankYouView = document.getElementById('thank-you-page-view');
       const form = document.getElementById('registration-form');
@@ -1301,30 +1329,46 @@
         document.getElementById('toast-title').textContent = title;
         document.getElementById('toast-message').textContent = message;
         toast.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'translate-y-2');
+        });
         setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 5000);
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.classList.add('hidden'), 350);
+        }, 4800);
       }
 
       function showThankYouPage(fullname, whatsapp) {
         if (tyNameSpan) tyNameSpan.textContent = fullname;
         if (tyWaSpan) tyWaSpan.textContent = whatsapp;
 
-        landingView.classList.add('hidden');
-        thankYouView.classList.remove('hidden');
+        landingView.classList.add('page-view-hidden');
+        setTimeout(() => {
+          landingView.classList.add('hidden');
+          thankYouView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          requestAnimationFrame(() => {
+            thankYouView.classList.remove('page-view-hidden');
+          });
+        }, 280);
 
         window.history.pushState({ page: 'thank-you' }, '', '#thank-you');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         document.title = 'Terima Kasih — Lanjutkan Asesmen TalentDNA';
       }
 
       function showLandingPage() {
-        thankYouView.classList.add('hidden');
-        landingView.classList.remove('hidden');
-        form.reset();
+        thankYouView.classList.add('page-view-hidden');
+        setTimeout(() => {
+          thankYouView.classList.add('hidden');
+          landingView.classList.remove('hidden');
+          if (form) form.reset();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          requestAnimationFrame(() => {
+            landingView.classList.remove('page-view-hidden');
+          });
+        }, 280);
 
         window.history.pushState({ page: 'home' }, '', window.location.pathname);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         document.title = 'Peluang Talentist TalentDNA — Webinar Eksklusif Keluarga & Karier';
       }
 
@@ -1352,11 +1396,13 @@
 
       window.addEventListener('popstate', () => {
         if (window.location.hash === '#thank-you') {
-          landingView.classList.add('hidden');
+          landingView.classList.add('hidden', 'page-view-hidden');
           thankYouView.classList.remove('hidden');
+          requestAnimationFrame(() => thankYouView.classList.remove('page-view-hidden'));
         } else {
-          thankYouView.classList.add('hidden');
+          thankYouView.classList.add('hidden', 'page-view-hidden');
           landingView.classList.remove('hidden');
+          requestAnimationFrame(() => landingView.classList.remove('page-view-hidden'));
         }
       });
     });
